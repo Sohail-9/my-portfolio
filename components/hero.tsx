@@ -20,7 +20,7 @@ export function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
           </span>
-          <span>Full-Stack AI Engineer</span>
+          <span>Software Engineer · AI &amp; Infrastructure</span>
         </motion.div>
 
         {/* Headline with signature gradient */}
@@ -40,8 +40,8 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg sm:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10"
         >
-          I build full-stack web applications and AI-powered systems. As a founding engineer at{" "}
-          <strong className="text-zinc-900 font-semibold">PrettiFlow</strong>, I built the platform from scratch and scaled it to{" "}
+          Software engineer specializing in <strong className="text-zinc-950 font-semibold">AI systems, sandboxed execution, and distributed infrastructure</strong>. As a founding engineer at{" "}
+          <strong className="text-zinc-900 font-semibold">PrettiFlow</strong>, I engineered runtime sandbox environments (~100ms startup) and scaled cloud infrastructure from scratch to{" "}
           <strong className="text-zinc-900 font-semibold">100,000+ users</strong> and{" "}
           <strong className="text-violet-600 font-semibold">8,000+ daily active users (8k+ DAU)</strong>.
         </motion.p>

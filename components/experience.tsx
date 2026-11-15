@@ -311,7 +311,7 @@ export function Experience() {
             transition={{ duration: 0.5, delay: 0.12 }}
             className="text-base sm:text-lg text-zinc-500 max-w-xl leading-relaxed"
           >
-            Production track record as a Founding Engineer and Full-Stack AI Engineer—building resilient pre-warmed sandbox infrastructure, multi-agent pipelines, and distributed vector systems.
+            Production track record as a Founding Engineer and Software Engineer (AI &amp; Infrastructure)—building resilient pre-warmed sandbox infrastructure, multi-agent pipelines, and distributed vector systems.
           </motion.p>
         </div>
 
@@ -556,7 +556,7 @@ export function Experience() {
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <span className="clay-emerald text-white inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full px-3.5 py-1.5 shadow-md">
                     <LuDatabase className="text-xs" />
-                    <span>02 · FULL-STACK AI &amp; RAG</span>
+                    <span>02 · AI INFRA &amp; RAG</span>
                   </span>
 
                   <div className="glass-pill-emerald inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold text-zinc-900">

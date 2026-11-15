@@ -126,7 +126,7 @@ export function Footer() {
               className="object-cover"
             />
           </div>
-          <span>© {new Date().getFullYear()} Sohail Shaik · Full-Stack AI Engineer</span>
+          <span>© {new Date().getFullYear()} Sohail Shaik · Software Engineer (AI &amp; Infrastructure)</span>
         </div>
         <div className="flex items-center gap-6">
           <a href="#work" className="hover:text-zinc-900 transition-colors">Work</a>

@@ -32,13 +32,13 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sohailshaik.me"),
-  title: "Sohail Shaik | Full-Stack AI Engineer",
+  title: "Sohail Shaik | Software Engineer (AI & Infrastructure)",
   description:
-    "Full-stack AI engineer with 3+ years building production systems across React/Next.js, Node.js, Python, and PostgreSQL, focusing on LLM orchestration, Multi-Agent DAGs, and RAG pipelines. Founding engineer at PrettiFlow (100k+ users, 8k+ DAU).",
+    "Software engineer specializing in AI runtime systems, sandboxed execution, and distributed infrastructure. Founding engineer at PrettiFlow (100k+ users, 8k+ DAU).",
   openGraph: {
-    title: "Sohail Shaik | Full-Stack AI Engineer",
+    title: "Sohail Shaik | Software Engineer (AI & Infrastructure)",
     description:
-      "Full-stack AI engineer building production systems across React/Next.js, Node.js, Python, and PostgreSQL, focusing on LLM orchestration, Multi-Agent DAGs, and RAG pipelines.",
+      "Software engineer specializing in AI runtime systems, sandboxed execution, and distributed infrastructure. Founding engineer at PrettiFlow (100k+ users, 8k+ DAU).",
     type: "website",
     images: [
       {
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sohail Shaik | Full-Stack AI Engineer",
+    title: "Sohail Shaik | Software Engineer (AI & Infrastructure)",
     description:
-      "Full-stack AI engineer building production AI applications, multi-agent systems, Next.js 15, and pgvector RAG pipelines.",
+      "Software engineer specializing in AI runtime systems, sandboxed execution, and distributed infrastructure.",
     images: ["/profile.png"],
   },
   icons: {

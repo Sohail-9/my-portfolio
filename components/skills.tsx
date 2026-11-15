@@ -47,7 +47,7 @@ export function Skills() {
         {/* Narrative */}
         <div className="md:col-span-8 flex flex-col justify-center">
           <p className="text-base sm:text-lg text-white leading-relaxed mb-4">
-            I’m Sohail, a full-stack engineer with 3+ years of experience building web applications and AI-powered products.
+            I’m Sohail, a software engineer with 3+ years of experience building AI runtime systems and distributed infrastructure.
           </p>
 
           <p className="text-[#a1a1aa] text-sm sm:text-base leading-relaxed mb-4">

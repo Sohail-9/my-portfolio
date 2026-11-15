@@ -43,13 +43,13 @@ export type Project = {
 
 export const hero = {
   title: "Hello, I’m Sohail Shaik",
-  role: "Full-Stack AI Engineer",
-  subtitle: "Architecting production LLM orchestration, pre-warmed sandbox execution, and high-throughput RAG pipelines — scaled from scratch to 100k+ users and 8k+ DAU."
+  role: "Software Engineer (AI & Infrastructure)",
+  subtitle: "Architecting AI runtime systems, pre-warmed sandbox execution, and high-throughput infrastructure — scaled from scratch to 100k+ users and 8k+ DAU."
 };
 
 export const about = {
   heading: "About Me",
-  summary: "Architecting production LLM orchestration, pre-warmed sandbox execution, and high-throughput RAG pipelines — scaled from scratch to 100k+ users and 8k+ DAU.",
+  summary: "Architecting AI runtime systems, pre-warmed sandbox execution, and high-throughput infrastructure — scaled from scratch to 100k+ users and 8k+ DAU.",
   specializations: [
     {
       title: "LLM Orchestration & Multi-Agent Systems",
@@ -60,8 +60,8 @@ export const about = {
       description: "Building enterprise RAG pipelines, pgvector semantic search, collaborative knowledge systems, and high-performance PostgreSQL architectures tuned with PgBouncer."
     },
     {
-      title: "Full-Stack Platforms & Sandboxed Execution",
-      description: "Developing modern Next.js/React frontends, real-time WebSocket state streaming, pre-warmed execution pools (~100ms cold-start), and scalable cloud infrastructure on AWS & Kubernetes."
+      title: "Distributed Systems & Sandboxed Execution",
+      description: "Developing runtime environments, real-time WebSocket state streaming, pre-warmed execution pools (~100ms cold-start), and scalable cloud infrastructure on AWS & Kubernetes."
     }
   ]
 };
@@ -108,8 +108,8 @@ export const experience: ExperienceEntry[] = [
     logo: "/pretti.png",
     tech: ["Next.js", "React", "Node.js", "Python", "Redis Pub/Sub", "WebSockets", "Docker", "AWS", "CLI"],
     bullets: [
-      "Spearheaded full-stack platform architecture from scratch as founding engineer, scaling to 100,000+ users and 8,000+ daily active users (8k+ DAU).",
-      "Cut full-stack build times from 15 to 8 minutes by redesigning the pipeline from prompt intake through code generation, provisioning, and live deployment.",
+      "Spearheaded cloud platform and runtime architecture from scratch as founding engineer, scaling to 100,000+ users and 8,000+ daily active users (8k+ DAU).",
+      "Cut end-to-end compilation and build times from 15 to 8 minutes by redesigning the pipeline from prompt intake through code generation, provisioning, and live deployment.",
       "Reduced cold-start latency from ~3s to ~100ms by building a pre-warmed sandboxed code execution environment, streaming live results over Redis Pub/Sub and WebSockets.",
       "Built a cross-platform CLI covering infrastructure provisioning, deployment automation, and AI-assisted development workflows.",
       "Enforced runtime safety guardrails, including input/output sanitization, action-level blocking, and loop detection directly into the execution layer."

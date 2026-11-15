@@ -11,27 +11,27 @@ const works = [
   {
     number: "01",
     title: "PrettiFlow",
-    subtitle: "AI-Powered Full-Stack App Platform",
+    subtitle: "Sandboxed Execution & Runtime Infrastructure",
     role: "Founding Engineer · 2026 – Present",
     tag: "100k+ Users · 8k+ DAU",
     logo: "/pretti.png",
     tagClass: "glass-pill-violet text-violet-700 border-violet-300/60",
     description:
-      "An AI platform that compiles natural-language prompts into fully functional, deployed web apps in minutes. Built the core architecture from scratch, created pre-warmed container sandboxes (~100ms startup), and scaled the product to over 100,000 users and 8,000+ daily active users.",
-    tech: ["Next.js", "React", "Node.js", "Python", "Docker", "AWS", "Redis"],
+      "Engineered pre-warmed sandbox worker execution pools in Docker, reducing container cold-start spin-up latency from ~3s to ~100ms with Redis Pub/Sub log streaming. Built deployment automation on AWS, implemented runtime execution guardrails, and scaled infrastructure to over 100,000 users and 8,000+ daily active users.",
+    tech: ["Docker", "Linux cgroups", "Redis Pub/Sub", "AWS", "Python", "Node.js", "WebSockets"],
     link: links.github,
   },
   {
     number: "02",
     title: "OmniqAI",
-    subtitle: "Enterprise Knowledge & Semantic Search",
+    subtitle: "Enterprise Vector Search & Database Infrastructure",
     role: "Software Engineer · 2023 – 2025",
     tag: "+40% Query Speedup",
     logo: "/Omniqai.png",
     tagClass: "glass-pill-emerald text-emerald-700 border-emerald-300/60",
     description:
-      "An enterprise search and document platform that lets teams search internal documentation and get accurate, sourced answers with AI. Built backend APIs and vector search pipelines in PostgreSQL, cutting search latency by 40% and streaming live responses over WebSockets.",
-    tech: ["Next.js", "TypeScript", "Python", "PostgreSQL", "pgvector", "Redis"],
+      "Architected distributed backend services and high-throughput vector retrieval infrastructure. Optimized PostgreSQL and pgvector with PgBouncer connection pooling and partial HNSW indexes to cut query latency by 40%, offloaded long-running AI inference to Redis queues, and managed Kubernetes (EKS) rolling deployments.",
+    tech: ["PostgreSQL", "pgvector", "PgBouncer", "Redis", "Kubernetes (EKS)", "Docker", "Python", "Node.js"],
     link: links.github,
   },
 ];

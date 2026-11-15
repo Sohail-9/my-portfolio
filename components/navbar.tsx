@@ -80,7 +80,7 @@ export function Navbar() {
               Sohail Shaik
             </span>
             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest leading-none hidden sm:inline-block">
-              Full-Stack AI Engineer
+              Software Engineer · AI &amp; Infra
             </span>
           </div>
         </a>
