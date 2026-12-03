@@ -4,6 +4,7 @@ import React from "react";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
+import { CloudStack } from "@/components/cloud-stack";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
@@ -37,10 +38,11 @@ export default function Home() {
       </div>
 
       {/* ── Main Architectural Content Flow ── */}
-      <div className="relative z-10">
+      <div className="relative z-10 dotted-grid">
         <Navbar />
         <Hero />
         <Projects />
+        <CloudStack />
         <Footer />
       </div>
     </main>

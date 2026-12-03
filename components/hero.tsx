@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { LuArrowDown, LuArrowUpRight, LuFileText, LuMail } from "react-icons/lu";
+import { InfraPipeline } from "@/components/infra-pipeline";
 import { links } from "@/lib/links";
 
 export function Hero() {
@@ -20,7 +21,7 @@ export function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
           </span>
-          <span>Software Engineer · AI &amp; Infrastructure</span>
+          <span>Cloud &amp; DevOps Engineer</span>
         </motion.div>
 
         {/* Headline with signature gradient */}
@@ -40,10 +41,11 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg sm:text-xl text-zinc-600 leading-relaxed max-w-2xl mb-10"
         >
-          Software engineer specializing in <strong className="text-zinc-950 font-semibold">AI systems, sandboxed execution, and distributed infrastructure</strong>. As a founding engineer at{" "}
-          <strong className="text-zinc-900 font-semibold">PrettiFlow</strong>, I engineered runtime sandbox environments (~100ms startup) and scaled cloud infrastructure from scratch to{" "}
-          <strong className="text-zinc-900 font-semibold">100,000+ users</strong> and{" "}
-          <strong className="text-violet-600 font-semibold">8,000+ daily active users (8k+ DAU)</strong>.
+          Cloud &amp; DevOps Engineer with 4+ years of experience building, migrating, and operating production cloud infrastructure across{" "}
+          <strong className="text-zinc-950 font-semibold">AWS, Azure, and Cloudflare</strong>. Led a zero-downtime on-prem to AWS migration on{" "}
+          <strong className="text-zinc-900 font-semibold">Terraform and Amazon EKS</strong>, halved incident detection time via{" "}
+          <strong className="text-zinc-900 font-semibold">Prometheus &amp; Grafana</strong>, and maintained{" "}
+          <strong className="text-violet-600 font-semibold">99.9% uptime</strong> across production systems.
         </motion.p>
 
         {/* Action Buttons with smooth hover/tap animations */}
@@ -91,6 +93,9 @@ export function Hero() {
             <span>Email Me</span>
           </motion.a>
         </motion.div>
+
+        {/* Cloud & DevOps Production Pipeline Visual */}
+        <InfraPipeline />
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ export function Footer() {
           Get in Touch
         </h2>
         <p className="text-zinc-600 text-sm sm:text-base max-w-xl mb-8">
-          Whether you have an engineering role, a product to build, or just want to connect, feel free to reach out.
+          Open to DevOps Engineer, Cloud Infrastructure Engineer, and Site Reliability Engineering (SRE) roles. Feel free to reach out directly.
         </p>
 
         {/* Email Box Card */}
@@ -126,10 +126,11 @@ export function Footer() {
               className="object-cover"
             />
           </div>
-          <span>© {new Date().getFullYear()} Sohail Shaik · Software Engineer (AI &amp; Infrastructure)</span>
+          <span>© {new Date().getFullYear()} Sohail Shaik · Cloud &amp; DevOps Engineer</span>
         </div>
         <div className="flex items-center gap-6">
           <a href="#work" className="hover:text-zinc-900 transition-colors">Work</a>
+          <a href="#stack" className="hover:text-zinc-900 transition-colors">Stack</a>
           <a href="#contact" className="hover:text-zinc-900 transition-colors">Contact</a>
           <a
             href={links.cvUrl}

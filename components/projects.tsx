@@ -5,33 +5,47 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { LuArrowUpRight } from "react-icons/lu";
 import { FaGithub } from "react-icons/fa";
+import { TiltCard } from "@/components/tilt-card";
 import { links } from "@/lib/links";
 
 const works = [
   {
     number: "01",
     title: "PrettiFlow",
-    subtitle: "Sandboxed Execution & Runtime Infrastructure",
-    role: "Founding Engineer · 2026 – Present",
-    tag: "100k+ Users · 8k+ DAU",
+    subtitle: "Multi-Runtime Deployment Engine & Container Orchestration",
+    role: "Cloud Engineer · Jan 2026 – Present",
+    tag: "99.9% Availability · Sole Infra Engineer",
     logo: "/pretti.png",
     tagClass: "glass-pill-violet text-violet-700 border-violet-300/60",
     description:
-      "Engineered pre-warmed sandbox worker execution pools in Docker, reducing container cold-start spin-up latency from ~3s to ~100ms with Redis Pub/Sub log streaming. Built deployment automation on AWS, implemented runtime execution guardrails, and scaled infrastructure to over 100,000 users and 8,000+ daily active users.",
-    tech: ["Docker", "Linux cgroups", "Redis Pub/Sub", "AWS", "Python", "Node.js", "WebSockets"],
+      "Architected an automated multi-runtime deployment engine packaging applications to AWS (ECS/Fargate and Lambda) with Cloudflare Workers and Upstash Redis KV for zero-downtime subdomain edge routing. Built container sandbox lifecycle orchestration with an automated prewarming pool and idle reaper for microVMs, BullMQ/Redis worker fleets, real-time log multiplexing (Redis Pub/Sub, WebSockets, SSE), and automated NeonDB provisioning.",
+    tech: ["AWS ECS/Fargate", "Lambda", "Cloudflare Workers", "Docker", "Redis / BullMQ", "NeonDB", "WebSockets / SSE"],
     link: links.github,
   },
   {
     number: "02",
     title: "OmniqAI",
-    subtitle: "Enterprise Vector Search & Database Infrastructure",
-    role: "Software Engineer · 2023 – 2025",
-    tag: "+40% Query Speedup",
+    subtitle: "Terraform AWS EKS Migration, CI/CD & Observability",
+    role: "DevOps Engineer · Jan 2023 – Dec 2025",
+    tag: "Zero-Downtime · -50% Incident Detection",
     logo: "/Omniqai.png",
     tagClass: "glass-pill-emerald text-emerald-700 border-emerald-300/60",
     description:
-      "Architected distributed backend services and high-throughput vector retrieval infrastructure. Optimized PostgreSQL and pgvector with PgBouncer connection pooling and partial HNSW indexes to cut query latency by 40%, offloaded long-running AI inference to Redis queues, and managed Kubernetes (EKS) rolling deployments.",
-    tech: ["PostgreSQL", "pgvector", "PgBouncer", "Redis", "Kubernetes (EKS)", "Docker", "Python", "Node.js"],
+      "Led a zero-downtime migration from on-premises infrastructure to AWS EKS using Terraform and built multi-environment GitHub Actions CI/CD pipelines. Cut incident detection time by 50% using Prometheus, Grafana, and Alertmanager across Docker Swarm and edge nodes, hardened security with Traefik TLS, WireGuard, and Suricata IDS/IPS, and ran Kubernetes end-to-end with Helm and autoscaling.",
+    tech: ["AWS EKS", "Terraform", "Kubernetes", "Helm", "GitHub Actions", "Prometheus", "Grafana", "Traefik", "WireGuard"],
+    link: links.github,
+  },
+  {
+    number: "03",
+    title: "AI-Assisted Infrastructure Incident Investigation",
+    subtitle: "Automated Root-Cause Analysis & Runbook Retrieval",
+    role: "Infrastructure Tooling Project",
+    tag: "Kubernetes · Observability",
+    logo: "/sk-logo.svg",
+    tagClass: "glass-pill-sky text-sky-700 border-sky-300/60",
+    description:
+      "Built an incident investigation workflow collecting Kubernetes events, pod logs (Loki), and Prometheus metrics to generate evidence-backed root-cause hypotheses. Integrated PostgreSQL/pgvector retrieval for historical incidents and runbooks with human-in-the-loop approval for production remediation and post-remediation recovery verification.",
+    tech: ["Python", "FastAPI", "Kubernetes", "Prometheus", "Loki", "PostgreSQL", "pgvector"],
     link: links.github,
   },
 ];
@@ -61,70 +75,75 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl border border-white/80 bg-white/75 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-zinc-900/5 hover:shadow-xl hover:border-violet-300/50 transition-all duration-300"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-violet-600 bg-violet-50 px-2.5 py-0.5 rounded-full border border-violet-100 shadow-2xs">
-                  {work.number}
-                </span>
-                <span className="text-xs font-mono font-medium text-zinc-500">
-                  {work.role}
-                </span>
-              </div>
-              <span className={`px-3 py-1 rounded-full text-[11px] font-mono font-semibold ${work.tagClass}`}>
-                {work.tag}
-              </span>
-            </div>
-
-            {/* Title with small official company logo */}
-            <div className="flex items-center gap-3 mb-1">
-              <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-white/80 bg-white/80 shadow-2xs flex-shrink-0 flex items-center justify-center">
-                <Image
-                  src={work.logo}
-                  alt={work.title}
-                  width={28}
-                  height={28}
-                  className="object-contain"
-                />
-              </div>
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-zinc-950">
-                {work.title}
-              </h3>
-            </div>
-
-            <p className="font-mono text-xs text-zinc-500 mb-4 pl-11">
-              {work.subtitle}
-            </p>
-
-            <p className="text-zinc-600 text-sm sm:text-base leading-relaxed mb-6">
-              {work.description}
-            </p>
-
-            {/* Tech Chips */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-zinc-200/60">
-              <div className="flex flex-wrap gap-2">
-                {work.tech.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center rounded-lg bg-zinc-100/80 px-2.5 py-1 text-xs font-mono font-medium text-zinc-600 border border-zinc-200/50"
-                  >
-                    {item}
+            <TiltCard glowColor="rgba(124, 58, 237, 0.16)" maxTilt={4}>
+              <div className="rounded-3xl border border-white/80 bg-white/75 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-zinc-900/5 hover:shadow-xl hover:border-violet-300/50 transition-all duration-300">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs font-bold text-violet-600 bg-violet-50 px-2.5 py-0.5 rounded-full border border-violet-100 shadow-2xs">
+                      {work.number}
+                    </span>
+                    <span className="text-xs font-mono font-medium text-zinc-500">
+                      {work.role}
+                    </span>
+                  </div>
+                  <span className={`px-3 py-1 rounded-full text-[11px] font-mono font-semibold ${work.tagClass}`}>
+                    {work.tag}
                   </span>
-                ))}
-              </div>
+                </div>
 
-              <a
-                href={work.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs font-semibold text-zinc-700 hover:text-violet-600 inline-flex items-center gap-1.5 transition-colors"
-              >
-                <FaGithub className="w-3.5 h-3.5" />
-                <span>View on GitHub</span>
-                <LuArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-              </a>
-            </div>
+                {/* Title with small official company logo */}
+                <div className="flex items-center gap-3 mb-1">
+                  <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-white/80 bg-white/80 shadow-2xs flex-shrink-0 flex items-center justify-center">
+                    <Image
+                      src={work.logo}
+                      alt={work.title}
+                      width={28}
+                      height={28}
+                      className="object-contain"
+                    />
+                  </div>
+                  <h3 className="font-heading font-bold text-2xl sm:text-3xl text-zinc-950">
+                    {work.title}
+                  </h3>
+                </div>
+
+                <p className="font-mono text-xs text-zinc-500 mb-4 pl-11">
+                  {work.subtitle}
+                </p>
+
+                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed mb-6">
+                  {work.description}
+                </p>
+
+                {/* Tech Chips */}
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-zinc-200/60">
+                  <div className="flex flex-wrap gap-2">
+                    {work.tech.map((item) => (
+                      <motion.span
+                        key={item}
+                        whileHover={{ y: -2, scale: 1.04 }}
+                        transition={{ duration: 0.15 }}
+                        className="inline-flex items-center rounded-lg bg-zinc-100/80 px-2.5 py-1 text-xs font-mono font-medium text-zinc-600 border border-zinc-200/50 cursor-default"
+                      >
+                        {item}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={work.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs font-semibold text-zinc-700 hover:text-violet-600 inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <FaGithub className="w-3.5 h-3.5" />
+                    <span>View on GitHub</span>
+                    <LuArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                  </a>
+                </div>
+              </div>
+            </TiltCard>
           </motion.div>
         ))}
       </div>

@@ -9,6 +9,7 @@ import { links } from "@/lib/links";
 
 const navLinks = [
   { label: "Work", href: "#work", id: "work" },
+  { label: "Stack", href: "#stack", id: "stack" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -80,7 +81,7 @@ export function Navbar() {
               Sohail Shaik
             </span>
             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest leading-none hidden sm:inline-block">
-              Software Engineer · AI &amp; Infra
+              Cloud &amp; DevOps Engineer
             </span>
           </div>
         </a>

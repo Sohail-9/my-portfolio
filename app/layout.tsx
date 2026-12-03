@@ -32,13 +32,13 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sohailshaik.me"),
-  title: "Sohail Shaik | Software Engineer (AI & Infrastructure)",
+  title: "Sohail Shaik | Cloud & DevOps Engineer",
   description:
-    "Software engineer specializing in AI runtime systems, sandboxed execution, and distributed infrastructure. Founding engineer at PrettiFlow (100k+ users, 8k+ DAU).",
+    "Cloud & DevOps Engineer with 4+ years of experience building, migrating, and operating production cloud infrastructure across AWS, Azure, and Cloudflare. Led zero-downtime on-prem to AWS EKS migrations on Terraform, halved incident detection time, and maintained 99.9% uptime.",
   openGraph: {
-    title: "Sohail Shaik | Software Engineer (AI & Infrastructure)",
+    title: "Sohail Shaik | Cloud & DevOps Engineer",
     description:
-      "Software engineer specializing in AI runtime systems, sandboxed execution, and distributed infrastructure. Founding engineer at PrettiFlow (100k+ users, 8k+ DAU).",
+      "Cloud & DevOps Engineer specializing in AWS, Kubernetes, Terraform, Docker, GitHub Actions CI/CD, and Prometheus/Grafana observability.",
     type: "website",
     images: [
       {
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sohail Shaik | Software Engineer (AI & Infrastructure)",
+    title: "Sohail Shaik | Cloud & DevOps Engineer",
     description:
-      "Software engineer specializing in AI runtime systems, sandboxed execution, and distributed infrastructure.",
+      "Cloud & DevOps Engineer specializing in AWS, Kubernetes, Terraform, Docker, and CI/CD automation.",
     images: ["/profile.png"],
   },
   icons: {
