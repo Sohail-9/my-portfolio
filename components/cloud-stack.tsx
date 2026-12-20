@@ -13,40 +13,40 @@ import {
 
 const stackGroups = [
   {
-    title: "Cloud Platforms",
+    title: "AI systems",
     icon: LuCloud,
     accent: "text-violet-600 bg-violet-50 border-violet-100",
-    items: ["AWS (EC2, EKS, ECS, S3, IAM, VPC)", "Azure", "Cloudflare Workers"],
+    items: ["LLM orchestration", "LangChain", "RAG", "pgvector", "Multi-agent workflows"],
   },
   {
-    title: "Infrastructure & IaC",
+    title: "Workflow integrations",
     icon: LuLayers,
     accent: "text-indigo-600 bg-indigo-50 border-indigo-100",
-    items: ["Terraform", "Infrastructure as Code", "Linux", "Networking"],
+    items: ["MCP", "REST APIs", "Webhooks", "Jira", "WebSockets"],
   },
   {
-    title: "Containers & Orchestration",
+    title: "Application engineering",
     icon: LuBox,
     accent: "text-emerald-600 bg-emerald-50 border-emerald-100",
-    items: ["Kubernetes", "Helm", "Docker", "Docker Swarm"],
+    items: ["Python", "TypeScript", "Node.js", "Next.js", "PostgreSQL", "Redis"],
   },
   {
-    title: "CI/CD & Automation",
+    title: "Cloud platforms",
     icon: LuGitBranch,
     accent: "text-sky-600 bg-sky-50 border-sky-100",
-    items: ["GitHub Actions", "CI/CD Pipelines", "Python", "Bash"],
+    items: ["AWS EKS", "ECS / Fargate", "Lambda", "Cloudflare Workers"],
   },
   {
-    title: "Observability & Monitoring",
+    title: "Infrastructure automation",
     icon: LuActivity,
     accent: "text-amber-600 bg-amber-50 border-amber-100",
-    items: ["Prometheus", "Grafana", "Alertmanager", "Loki", "CloudWatch"],
+    items: ["Terraform", "Docker", "Kubernetes", "Helm", "GitHub Actions"],
   },
   {
-    title: "Security & Databases",
+    title: "Observability",
     icon: LuShield,
     accent: "text-rose-600 bg-rose-50 border-rose-100",
-    items: ["Traefik TLS", "WireGuard", "Suricata IDS/IPS", "PostgreSQL", "Redis"],
+    items: ["Prometheus", "Grafana", "Loki", "Alertmanager"],
   },
 ];
 
@@ -61,7 +61,7 @@ export function CloudStack() {
           transition={{ duration: 0.45 }}
           className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-700 mb-4 glass-pill-emerald w-fit"
         >
-          Core Infrastructure Stack
+          Engineering skills
         </motion.div>
         <motion.h2
           initial={{ opacity: 0, y: 16 }}

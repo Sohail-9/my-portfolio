@@ -1,20 +1,7 @@
-# Sohail Shaik – Data & AI Engineer Portfolio
+# Sohail Shaik | Engineering portfolio
 
-Personal portfolio built with Next.js (App Router), Tailwind CSS, TypeScript, and Framer Motion. Features a single-page flow (Hero → About → Skills → Experience → Projects → Footer) highlighting Data & AI engineering (Airflow, Spark, Star Schema / SCD Type 2, deep SQL, and RAG architectures).
+Run npm ci and npm run dev. Use npm run build and npm start for production.
 
-## Quick Start
+Edit the homepage in app/page.tsx, case studies in app/cases.ts and controls in app/studio.tsx. Case pages are statically generated from app/work/[slug]/page.tsx. Contact links are in lib/links.ts. Replace public/resume.pdf to update the résumé.
 
-```bash
-npm install
-npm run dev
-```
-
-- `npm run lint` – ESLint with the Next.js config  
-- `npm run build` – Production build  
-- `npm start` – Serve the built app
-
-## Content & Links
-
-- Edit content in `lib/content.ts`
-- Update social/contact links in `lib/links.ts`
-- Hero image in `public/sohail.jpeg`
+Role filters use /?role=ai#work, /?role=fde#work and /?role=cloud#work.

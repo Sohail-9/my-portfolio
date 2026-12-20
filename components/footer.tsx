@@ -35,7 +35,7 @@ export function Footer() {
           Get in Touch
         </h2>
         <p className="text-zinc-600 text-sm sm:text-base max-w-xl mb-8">
-          Open to DevOps Engineer, Cloud Infrastructure Engineer, and Site Reliability Engineering (SRE) roles. Feel free to reach out directly.
+          I’m looking for AI Engineer, Forward Deployed Engineer (FDE), and Cloud Engineer roles. Email me about the workflow or infrastructure you’re building.
         </p>
 
         {/* Email Box Card */}
@@ -89,7 +89,7 @@ export function Footer() {
             className="neo-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:bg-white transition-all shadow-2xs border border-white/80"
           >
             <LuFileText className="w-3.5 h-3.5 text-violet-600" />
-            <span>Download Resume PDF</span>
+            <span>View résumé (PDF)</span>
             <LuArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
           </a>
           <a
@@ -126,7 +126,7 @@ export function Footer() {
               className="object-cover"
             />
           </div>
-          <span>© {new Date().getFullYear()} Sohail Shaik · Cloud &amp; DevOps Engineer</span>
+          <span>© {new Date().getFullYear()} Sohail Shaik · AI · FDE · Cloud</span>
         </div>
         <div className="flex items-center gap-6">
           <a href="#work" className="hover:text-zinc-900 transition-colors">Work</a>

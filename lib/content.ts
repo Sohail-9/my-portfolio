@@ -43,13 +43,13 @@ export type Project = {
 
 export const hero = {
   title: "Hello, I’m Sohail Shaik",
-  role: "Software Engineer (AI & Infrastructure)",
-  subtitle: "Architecting AI runtime systems, pre-warmed sandbox execution, and high-throughput infrastructure — scaled from scratch to 100k+ users and 8k+ DAU."
+  role: "AI Engineer · Forward Deployed Engineer (FDE) · Cloud Engineer",
+  subtitle: "I build AI applications, connect them to internal tools and deploy them on AWS."
 };
 
 export const about = {
   heading: "About Me",
-  summary: "Architecting AI runtime systems, pre-warmed sandbox execution, and high-throughput infrastructure — scaled from scratch to 100k+ users and 8k+ DAU.",
+  summary: "I build AI applications, connect them to internal tools and deploy them on AWS.",
   specializations: [
     {
       title: "LLM Orchestration & Multi-Agent Systems",

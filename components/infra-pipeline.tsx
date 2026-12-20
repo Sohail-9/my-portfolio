@@ -14,40 +14,40 @@ import {
 const nodes = [
   {
     id: "cicd",
-    label: "CI/CD",
-    sub: "GitHub Actions",
+    label: "Prompt",
+    sub: "App requirements",
     icon: LuGitBranch,
     accent: "text-violet-600",
     pill: "glass-pill-violet",
   },
   {
     id: "iac",
-    label: "IaC",
-    sub: "Terraform",
+    label: "Generation",
+    sub: "LLM code output",
     icon: LuLayers,
     accent: "text-indigo-600",
     pill: "glass-pill-violet",
   },
   {
     id: "compute",
-    label: "Orchestration",
-    sub: "AWS EKS · ECS",
+    label: "Sandbox",
+    sub: "Isolated execution",
     icon: LuServer,
     accent: "text-emerald-600",
     pill: "glass-pill-emerald",
   },
   {
     id: "edge",
-    label: "Edge & TLS",
-    sub: "Cloudflare · Traefik",
+    label: "Deployment",
+    sub: "AWS ECS · Lambda",
     icon: LuGlobe,
     accent: "text-sky-600",
     pill: "glass-pill-sky",
   },
   {
     id: "obs",
-    label: "Observability",
-    sub: "Prometheus · Grafana",
+    label: "Live logs",
+    sub: "Redis · WebSockets",
     icon: LuActivity,
     accent: "text-amber-600",
     pill: "glass-pill",
@@ -72,22 +72,22 @@ export function InfraPipeline() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
           </span>
-          <span>Production Cloud Architecture</span>
+          <span>Inside PrettiFlow</span>
         </div>
         <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-700 bg-emerald-50/80 px-2.5 py-0.5 rounded-full border border-emerald-200/70">
           <LuShieldCheck className="w-3.5 h-3.5" />
-          <span>99.9% Uptime · Zero-Downtime</span>
+          <span>15 → 8 min per build</span>
         </div>
       </div>
 
       {/* Pipeline Nodes */}
-      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-3 items-center">
+      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-3 items-stretch">
         {nodes.map((node, idx) => (
           <React.Fragment key={node.id}>
             <motion.div
               whileHover={{ y: -3, scale: 1.02 }}
               transition={{ duration: 0.2 }}
-              className="relative neo-surface rounded-2xl p-3.5 border border-white/90 flex flex-col items-start gap-2 cursor-default"
+              className="relative last:col-span-2 sm:last:col-span-1 neo-surface rounded-2xl p-2 sm:p-3.5 border border-white/90 flex flex-col items-start gap-2 cursor-default"
             >
               <div className="flex items-center justify-between w-full">
                 <span className={`p-1.5 rounded-lg bg-white shadow-2xs ${node.accent}`}>
@@ -101,7 +101,7 @@ export function InfraPipeline() {
                 <div className="font-heading font-bold text-xs text-zinc-900">
                   {node.label}
                 </div>
-                <div className="font-mono text-[11px] text-zinc-500 mt-0.5">
+                <div className="font-mono text-[11px] text-zinc-600 mt-0.5">
                   {node.sub}
                 </div>
               </div>

@@ -47,7 +47,7 @@ export function Skills() {
         {/* Narrative */}
         <div className="md:col-span-8 flex flex-col justify-center">
           <p className="text-base sm:text-lg text-white leading-relaxed mb-4">
-            I’m Sohail, a Cloud &amp; DevOps engineer with 4+ years of experience building scalable cloud infrastructure and automated deployment pipelines.
+            I build AI applications, integrate internal tools and deploy production workloads on AWS.
           </p>
 
           <p className="text-[#a1a1aa] text-sm sm:text-base leading-relaxed mb-4">

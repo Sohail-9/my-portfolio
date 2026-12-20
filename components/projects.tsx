@@ -3,58 +3,99 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { LuArrowUpRight } from "react-icons/lu";
-import { FaGithub } from "react-icons/fa";
 import { TiltCard } from "@/components/tilt-card";
-import { links } from "@/lib/links";
 
 const works = [
   {
-    number: "01",
-    title: "PrettiFlow",
-    subtitle: "Multi-Runtime Deployment Engine & Container Orchestration",
-    role: "Cloud Engineer · Jan 2026 – Present",
-    tag: "99.9% Availability · Sole Infra Engineer",
-    logo: "/pretti.png",
-    tagClass: "glass-pill-violet text-violet-700 border-violet-300/60",
-    description:
-      "Architected an automated multi-runtime deployment engine packaging applications to AWS (ECS/Fargate and Lambda) with Cloudflare Workers and Upstash Redis KV for zero-downtime subdomain edge routing. Built container sandbox lifecycle orchestration with an automated prewarming pool and idle reaper for microVMs, BullMQ/Redis worker fleets, real-time log multiplexing (Redis Pub/Sub, WebSockets, SSE), and automated NeonDB provisioning.",
-    tech: ["AWS ECS/Fargate", "Lambda", "Cloudflare Workers", "Docker", "Redis / BullMQ", "NeonDB", "WebSockets / SSE"],
-    link: links.github,
+    "number": "01",
+    "title": "PrettiFlow",
+    "subtitle": "From a prompt to a running application",
+    "role": "Founding Engineer · Jan 2026 – Present",
+    "tag": "15 → 8 min per build",
+    "description": "I redesigned the path from code generation to deployment. Generated code runs in isolated sandboxes, and users can follow the build through live logs.",
+    "detail": "Keeping sandboxes ready reduced startup time from about 3 seconds to 100 milliseconds. An idle reaper releases unused capacity. Redis and WebSockets stream results while the app deploys to AWS.",
+    "tech": [
+      "LLMs",
+      "Docker",
+      "Redis",
+      "WebSockets",
+      "AWS Fargate"
+    ],
+    "logo": "/pretti.png",
+    "tagClass": "glass-pill-violet text-violet-700 border-violet-300/60"
   },
   {
-    number: "02",
-    title: "OmniqAI",
-    subtitle: "Terraform AWS EKS Migration, CI/CD & Observability",
-    role: "DevOps Engineer · Jan 2023 – Dec 2025",
-    tag: "Zero-Downtime · -50% Incident Detection",
-    logo: "/Omniqai.png",
-    tagClass: "glass-pill-emerald text-emerald-700 border-emerald-300/60",
-    description:
-      "Led a zero-downtime migration from on-premises infrastructure to AWS EKS using Terraform and built multi-environment GitHub Actions CI/CD pipelines. Cut incident detection time by 50% using Prometheus, Grafana, and Alertmanager across Docker Swarm and edge nodes, hardened security with Traefik TLS, WireGuard, and Suricata IDS/IPS, and ran Kubernetes end-to-end with Helm and autoscaling.",
-    tech: ["AWS EKS", "Terraform", "Kubernetes", "Helm", "GitHub Actions", "Prometheus", "Grafana", "Traefik", "WireGuard"],
-    link: links.github,
+    "number": "02",
+    "title": "OmniqAI",
+    "subtitle": "Reporting across internal tools and documents",
+    "role": "Software Engineer · Jan 2023 – Dec 2025",
+    "tag": "Workflow integration",
+    "description": "I built a reporting workflow that retrieves relevant documents and lets agents call internal tools through MCP. Users can follow each step in a Next.js interface.",
+    "detail": "I moved long-running model requests into Redis queues and streamed job state over WebSockets. PostgreSQL and pgvector support document search. Connection pooling and partial indexes cut latency on frequently used queries by 40%.",
+    "tech": [
+      "Python",
+      "LangChain",
+      "MCP",
+      "pgvector",
+      "Next.js"
+    ],
+    "logo": "/Omniqai.png",
+    "tagClass": "glass-pill-emerald text-emerald-700 border-emerald-300/60"
   },
   {
-    number: "03",
-    title: "AI-Assisted Infrastructure Incident Investigation",
-    subtitle: "Automated Root-Cause Analysis & Runbook Retrieval",
-    role: "Infrastructure Tooling Project",
-    tag: "Kubernetes · Observability",
+    "number": "03",
+    "title": "OmniqAI · Cloud migration",
+    "subtitle": "Moving on-premises workloads to Amazon EKS",
+    "role": "Software Engineer · Jan 2023 – Dec 2025",
+    "tag": "50% faster incident detection",
+    "description": "I helped move workloads to AWS with Terraform and Kubernetes. I built GitHub Actions pipelines for multiple environments and used Helm to manage deployments.",
+    "detail": "I connected Prometheus metrics to Grafana dashboards and Alertmanager notifications across Docker Swarm and edge nodes. This monitoring work halved the time it took to detect incidents.",
+    "tech": [
+      "AWS EKS",
+      "Terraform",
+      "Helm",
+      "GitHub Actions",
+      "Prometheus"
+    ],
+    "logo": "/Omniqai.png",
+    "tagClass": "glass-pill-sky text-sky-700 border-sky-300/60"
+  },
+  {
+    "number": "04",
+    "title": "OctaClaw",
+    "subtitle": "Coordinating specialist AI agents",
+    "role": "Technical project",
+    "tag": "Parallel execution",
+    "description": "I built an engine that breaks a goal into tasks and runs independent work in parallel. Agents handle research, code generation, review and testing.",
+    "detail": "A dependency graph determines which tasks can start. Agents can use Jira, email, HTTP, database and filesystem integrations to act on their results.",
+    "tech": [
+      "TypeScript",
+      "Node.js",
+      "Jira",
+      "HTTP"
+    ],
+    "logo": "/sk-logo.svg",
+    "tagClass": "glass-pill-violet text-violet-700 border-violet-300/60"
+  },
+  {
+    number: "05",
+    title: "Incident investigation assistant",
+    role: "Infrastructure tooling project",
+    subtitle: "Tracing Kubernetes incidents with AI",
+    tag: "Human review",
     logo: "/sk-logo.svg",
-    tagClass: "glass-pill-sky text-sky-700 border-sky-300/60",
-    description:
-      "Built an incident investigation workflow collecting Kubernetes events, pod logs (Loki), and Prometheus metrics to generate evidence-backed root-cause hypotheses. Integrated PostgreSQL/pgvector retrieval for historical incidents and runbooks with human-in-the-loop approval for production remediation and post-remediation recovery verification.",
-    tech: ["Python", "FastAPI", "Kubernetes", "Prometheus", "Loki", "PostgreSQL", "pgvector"],
-    link: links.github,
-  },
+    tagClass: "glass-pill-sky text-sky-700",
+    description: "I built a tool that combines Kubernetes events, logs and metrics with relevant runbooks to suggest likely causes of an incident.",
+    detail: "The workflow retrieves similar incidents with pgvector. An operator approves production changes, and the system checks for recovery after remediation.",
+    tech: ["Python", "FastAPI", "Loki", "Prometheus", "pgvector"]
+  }
 ];
 
 export function Projects() {
   return (
-    <section id="work" className="py-24 px-4 sm:px-8 max-w-4xl mx-auto relative">
+    <section id="work" className="py-14 sm:py-24 px-4 sm:px-8 max-w-4xl mx-auto relative">
       {/* Section Header */}
-      <div className="mb-14">
+      <div className="mb-8 sm:mb-14">
         <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-700 mb-4 glass-pill-violet w-fit">
           Selected Work
         </div>
@@ -62,7 +103,7 @@ export function Projects() {
           What I’ve Built
         </h2>
         <p className="text-zinc-600 text-sm sm:text-base mt-3 max-w-xl">
-          A simple overview of the production systems and platforms I have worked on.
+          Explore the AI systems, workflow integrations and cloud infrastructure behind my work.
         </p>
       </div>
 
@@ -131,16 +172,10 @@ export function Projects() {
                     ))}
                   </div>
 
-                  <a
-                    href={work.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-xs font-semibold text-zinc-700 hover:text-violet-600 inline-flex items-center gap-1.5 transition-colors"
-                  >
-                    <FaGithub className="w-3.5 h-3.5" />
-                    <span>View on GitHub</span>
-                    <LuArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-                  </a>
+                  <details className="text-sm text-zinc-700">
+                    <summary className="cursor-pointer font-semibold text-violet-800">Engineering details</summary>
+                    <p className="mt-3 leading-relaxed">{work.detail}</p>
+                  </details>
                 </div>
               </div>
             </TiltCard>

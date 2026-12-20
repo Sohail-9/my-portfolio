@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, Space_Grotesk, JetBrains_Mono, Instrument_Serif } from "next/font/google";
-import { SpotlightCursor } from "@/components/spotlight-cursor";
-import { ScrollProgress } from "@/components/scroll-progress";
+import {
+  Inter,
+  Space_Grotesk,
+  JetBrains_Mono,
+  Instrument_Serif,
+} from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,29 +35,30 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sohailshaik.me"),
-  title: "Sohail Shaik | Cloud & DevOps Engineer",
+  title:
+    "Sohail Shaik | AI Engineer · Forward Deployed Engineer (FDE) · Cloud Engineer",
   description:
-    "Cloud & DevOps Engineer with 4+ years of experience building, migrating, and operating production cloud infrastructure across AWS, Azure, and Cloudflare. Led zero-downtime on-prem to AWS EKS migrations on Terraform, halved incident detection time, and maintained 99.9% uptime.",
+    "Sohail Shaik builds AI agents, integrates internal tools and deploys applications on AWS. Explore PrettiFlow, OmniqAI and cloud migration work.",
   openGraph: {
-    title: "Sohail Shaik | Cloud & DevOps Engineer",
+    title:
+      "Sohail Shaik | AI Engineer · Forward Deployed Engineer (FDE) · Cloud Engineer",
     description:
-      "Cloud & DevOps Engineer specializing in AWS, Kubernetes, Terraform, Docker, GitHub Actions CI/CD, and Prometheus/Grafana observability.",
+      "Sohail Shaik builds AI agents, integrates internal tools and deploys applications on AWS. Explore PrettiFlow, OmniqAI and cloud migration work.",
     type: "website",
     images: [
       {
-        url: "/profile.png",
-        width: 1200,
-        height: 627,
-        alt: "Portrait of Sohail Shaik",
+        url: "/headshot.png",
+        alt: "Sohail Shaik",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sohail Shaik | Cloud & DevOps Engineer",
+    title:
+      "Sohail Shaik | AI Engineer · Forward Deployed Engineer (FDE) · Cloud Engineer",
     description:
-      "Cloud & DevOps Engineer specializing in AWS, Kubernetes, Terraform, Docker, and CI/CD automation.",
-    images: ["/profile.png"],
+      "Sohail Shaik builds AI agents, integrates internal tools and deploys applications on AWS. Explore PrettiFlow, OmniqAI and cloud migration work.",
+    images: ["/headshot.png"],
   },
   icons: {
     icon: "/sk-logo.svg",
@@ -69,14 +73,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      data-theme="dark"
+      lang="en"
+      className="scroll-smooth"
+      suppressHydrationWarning
+    >
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} antialiased min-h-screen selection:bg-violet-500/20 selection:text-violet-950`}
-        style={{ backgroundColor: "#f6f5ff" }}
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} antialiased min-h-screen `}
       >
-        <ScrollProgress />
-        <SpotlightCursor />
         {children}
       </body>
     </html>
