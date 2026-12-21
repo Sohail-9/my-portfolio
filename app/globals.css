@@ -1349,3 +1349,174 @@ nav a:hover::after {
     }
   }
 }
+
+/* ---------- Writing section ---------- */
+.writing-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 56px;
+  align-items: start;
+}
+.writing-posts {
+  display: grid;
+}
+.writing-post {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 14px;
+  margin: 0 -14px;
+  border-top: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 0;
+  font-weight: 500;
+}
+.writing-post:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.writing-post::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--fill-delay, 0ms);
+  z-index: 0;
+}
+.writing-post.lit::before {
+  transform: scaleX(1);
+}
+.writing-title {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  text-align: left;
+  transition: color 0.16s;
+}
+.writing-post:hover .writing-title,
+.writing-post.lit .writing-title {
+  color: var(--accent);
+}
+.writing-meta {
+  position: relative;
+  z-index: 1;
+  font: 12px var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.writing-meta svg {
+  width: 14px;
+  height: 14px;
+}
+.writing-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+.writing-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.writing-tag[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.writing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+  flex: none;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.writing-tag[aria-pressed="true"] .writing-dot {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+.writing-count {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-left: auto;
+  padding-left: 6px;
+}
+.writing-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.writing-wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+.writing-wire.animate {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: writing-wire-draw 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--wire-delay, 0ms);
+}
+.writing-wire-end {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+.writing-wire-end.animate {
+  opacity: 0;
+  animation: writing-wire-dot 0.18s ease forwards;
+  animation-delay: calc(var(--wire-delay, 0ms) + 280ms);
+}
+@keyframes writing-wire-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes writing-wire-dot {
+  to {
+    opacity: 0.85;
+  }
+}
+@media (max-width: 800px) {
+  .writing-wrap {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .writing-tags {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .writing-wires {
+    display: none;
+  }
+  .writing-post {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+}

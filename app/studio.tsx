@@ -2,7 +2,8 @@
 import { Art } from "./project-art";
 import Link from "next/link";
 import { cases } from "./cases";
-import { useEffect, useState } from "react";
+import { posts, postTags } from "./posts";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Menu,
@@ -79,15 +80,17 @@ export function Header() {
           <Asterisk /> Sohail Shaik
         </Link>
         <nav className={open ? "open" : ""}>
-          {["Work", "Experience", "Stack", "About", "Contact"].map((t) => (
-            <Link
-              key={t}
-              href={"/#" + t.toLowerCase()}
-              onClick={() => set(false)}
-            >
-              {t}
-            </Link>
-          ))}
+          {["Work", "Writing", "Experience", "Stack", "About", "Contact"].map(
+            (t) => (
+              <Link
+                key={t}
+                href={"/#" + t.toLowerCase()}
+                onClick={() => set(false)}
+              >
+                {t}
+              </Link>
+            ),
+          )}
         </nav>
         <button
           aria-label="Toggle theme"
@@ -199,6 +202,184 @@ export function Work() {
           </Link>
         );
       })}
+    </section>
+  );
+}
+
+interface Wire {
+  d: string;
+  x2: number;
+  y2: number;
+  delay: number;
+  animate: boolean;
+}
+
+export function Writing() {
+  const [active, setActive] = useState<string | null>(null);
+  const [wires, setWires] = useState<Wire[]>([]);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const postRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const tagRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const computeWires = useCallback(
+    (tag: string | null, animate: boolean) => {
+      const wrap = wrapRef.current;
+      if (!tag || !wrap) {
+        setWires([]);
+        return;
+      }
+      const tagEl = tagRefs.current[tag];
+      if (!tagEl) {
+        setWires([]);
+        return;
+      }
+      const box = wrap.getBoundingClientRect();
+      const tb = tagEl.getBoundingClientRect();
+      const x1 = tb.left - box.left + 4;
+      const y1 = tb.top - box.top + tb.height / 2;
+
+      const next: Wire[] = [];
+      let matchIdx = 0;
+      posts.forEach((post, i) => {
+        if (!post.tags.includes(tag)) return;
+        const postEl = postRefs.current[i];
+        if (!postEl) return;
+        const pb = postEl.getBoundingClientRect();
+        const x2 = pb.right - box.left + 14;
+        const y2 = pb.top - box.top + pb.height / 2;
+        const mid = (x1 + x2) / 2;
+        next.push({
+          d: `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`,
+          x2,
+          y2,
+          delay: animate ? matchIdx * 90 : 0,
+          animate,
+        });
+        matchIdx++;
+      });
+      setWires(next);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => computeWires(active, false));
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [active, computeWires]);
+
+  function selectTag(tagId: string) {
+    const next = active === tagId ? null : tagId;
+    setActive(next);
+    requestAnimationFrame(() => computeWires(next, true));
+  }
+
+  let litOrder = 0;
+
+  return (
+    <section id="writing">
+      <small>02 / Articles</small>
+      <h2>Writing</h2>
+      <div className="writing-wrap" ref={wrapRef}>
+        <div className="writing-posts">
+          {posts.map((post, i) => {
+            const lit = !!active && post.tags.includes(active);
+            const delay = lit ? `${litOrder++ * 90}ms` : "0ms";
+            const sharedProps = {
+              className: `writing-post${lit ? " lit" : ""}`,
+              style: { "--fill-delay": delay } as React.CSSProperties,
+            };
+            const inner = (
+              <>
+                <span className="writing-title">{post.title}</span>
+                <span className="writing-meta">
+                  {post.platform} · {post.readTime} · {post.year}
+                  <ArrowUpRight />
+                </span>
+              </>
+            );
+            return post.external ? (
+              <a
+                key={post.href}
+                ref={(el) => {
+                  postRefs.current[i] = el;
+                }}
+                href={post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...sharedProps}
+              >
+                {inner}
+              </a>
+            ) : (
+              <Link
+                key={post.href}
+                ref={(el) => {
+                  postRefs.current[i] = el;
+                }}
+                href={post.href}
+                {...sharedProps}
+              >
+                {inner}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div
+          className="writing-tags"
+          role="group"
+          aria-label="Filter writing by tag"
+        >
+          {postTags.map((tag) => {
+            const count = posts.filter((p) => p.tags.includes(tag.id)).length;
+            const pressed = active === tag.id;
+            return (
+              <button
+                key={tag.id}
+                ref={(el) => {
+                  tagRefs.current[tag.id] = el;
+                }}
+                type="button"
+                className="writing-tag"
+                aria-pressed={pressed}
+                onClick={() => selectTag(tag.id)}
+              >
+                <span className="writing-dot" aria-hidden="true" />
+                <span>{tag.label}</span>
+                <span className="writing-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <svg className="writing-wires" aria-hidden="true">
+          {wires.map((w, idx) => (
+            <g key={`${active}-${idx}`}>
+              <path
+                d={w.d}
+                pathLength={1}
+                className={`writing-wire${w.animate ? " animate" : ""}`}
+                style={{ "--wire-delay": `${w.delay}ms` } as React.CSSProperties}
+              />
+              <circle
+                cx={w.x2}
+                cy={w.y2}
+                r={3}
+                className={`writing-wire-end${w.animate ? " animate" : ""}`}
+                style={{ "--wire-delay": `${w.delay}ms` } as React.CSSProperties}
+              />
+            </g>
+          ))}
+        </svg>
+      </div>
     </section>
   );
 }
