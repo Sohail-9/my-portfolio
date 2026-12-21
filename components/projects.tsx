@@ -10,7 +10,7 @@ const works = [
     "number": "01",
     "title": "PrettiFlow",
     "subtitle": "From a prompt to a running application",
-    "role": "Founding Engineer · Jan 2026 – Present",
+    "role": "Founding Engineer · Jan 2026 – Dec 2026",
     "tag": "15 → 8 min per build",
     "description": "I redesigned the path from code generation to deployment. Generated code runs in isolated sandboxes, and users can follow the build through live logs.",
     "detail": "Keeping sandboxes ready reduced startup time from about 3 seconds to 100 milliseconds. An idle reaper releases unused capacity. Redis and WebSockets stream results while the app deploys to AWS.",
