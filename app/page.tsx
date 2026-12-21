@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Header, Work, Copy } from "./studio";
+import { Header, Work, Writing, Copy } from "./studio";
 import { links } from "@/lib/links";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
@@ -20,8 +20,8 @@ export default function Home() {
               <span>.</span>
             </h1>
             <p>
-              Founding Engineer at PrettiFlow. I build AI agents, connect them
-              to internal tools and run them on AWS.
+              Previously Founding Engineer at PrettiFlow. I build AI agents,
+              connect them to internal tools and run them on AWS.
             </p>
             <div className="row">
               <a className="btn primary" href="#work">
@@ -64,12 +64,13 @@ export default function Home() {
           <span>Cloud Engineer</span>
         </div>
         <Work />
+        <Writing />
         <section id="experience">
-          <small>02 / Career</small>
+          <small>03 / Career</small>
           <h2>Experience</h2>
           {[
             [
-              "Jan 2026 — Present",
+              "Jan 2026 — Dec 2026",
               "PrettiFlow",
               "Founding Engineer",
               "I built the path from a natural-language request to a running application, including isolated code execution, database provisioning and AWS deployment.",
@@ -92,7 +93,7 @@ export default function Home() {
           ))}
         </section>
         <section id="stack">
-          <small>03 / Toolkit</small>
+          <small>04 / Toolkit</small>
           <h2>Technical expertise</h2>
           <div className="three">
             {[
@@ -117,7 +118,7 @@ export default function Home() {
           </div>
         </section>
         <section id="about">
-          <small>04 / About me</small>
+          <small>05 / About me</small>
           <h2>From workflow to infrastructure</h2>
           <p>
             I’m especially interested in what happens after an agent generates

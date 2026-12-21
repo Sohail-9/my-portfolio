@@ -103,7 +103,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: "PrettiFlow",
     role: "Founding Engineer",
-    timeframe: "Jan 2026 – Present",
+    timeframe: "Jan 2026 – Dec 2026",
     location: "Remote — San Francisco, USA",
     logo: "/pretti.png",
     tech: ["Next.js", "React", "Node.js", "Python", "Redis Pub/Sub", "WebSockets", "Docker", "AWS", "CLI"],

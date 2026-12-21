@@ -2,7 +2,7 @@ export const cases = [
   {
     slug: "prettiflow",
     company: "PrettiFlow",
-    role: "Founding Engineer · Jan 2026 – Present",
+    role: "Founding Engineer · Jan 2026 – Dec 2026",
     title: "Getting generated code into production",
     result: "15 → 8 min",
     label: "Prompt to deployment",
